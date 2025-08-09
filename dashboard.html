@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Eventos - EventBook</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Explora y reserva eventos increíbles en EventBook. Encuentra conciertos, exposiciones, deportes y conferencias.">
+    <meta name="keywords" content="eventos, reservas, conciertos, exposiciones, deportes, conferencias, dashboard">
+    <meta name="author" content="EventBook">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Mis Eventos - EventBook">
+    <meta property="og:description" content="Descubre eventos increíbles y realiza reservas fácilmente.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://eventbook.com/dashboard">
+    <meta property="og:image" content="https://eventbook.com/images/og-image.jpg">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mis Eventos - EventBook">
+    <meta name="twitter:description" content="Descubre eventos increíbles y realiza reservas fácilmente.">
+    <meta name="twitter:image" content="https://eventbook.com/images/twitter-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎫</text></svg>">
+
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./styles/styles.css">
+</head>
+
+<body>
+    <!-- Enlace de salto para accesibilidad -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Navegación principal -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-calendar-event"></i>
+                <span class="ms-2">EventBook</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Iniciar Sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">Eventos</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center">
+                    <div class="dropdown me-3">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button" id="userDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle me-1"></i>
+                            Usuario
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Mi Perfil</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-ticket me-2"></i>Mis Reservas</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Configuración</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="index.html"><i
+                                        class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+
+                    <button class="mode-toggle" id="modeToggle" aria-label="Alternar modo claro/oscuro">
+                        <i class="bi bi-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main id="main-content">
+        <!-- Breadcrumb -->
+        <div class="container mt-3">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb custom-breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Eventos</li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Vista de Dashboard -->
+        <section class="py-4">
+            <div class="container">
+                <div class="dashboard-header-enhanced mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="welcome-section">
+                                <h1 class="dashboard-title">
+                                    <i class="bi bi-calendar-event me-3"></i>
+                                    Mis Eventos
+                                </h1>
+                                <p class="welcome-message">
+                                    <i class="bi bi-person-circle me-2"></i>
+                                    Bienvenido de nuevo, <span class="user-name">usuario</span>.
+                                    Aquí están tus eventos próximos.
+                                </p>
+                                <div class="quick-stats">
+                                    <span class="stat-item">
+                                        <i class="bi bi-calendar-check text-success"></i>
+                                        <span class="stat-number">4</span> eventos activos
+                                    </span>
+                                    <span class="stat-item">
+                                        <i class="bi bi-clock text-info"></i>
+                                        <span class="stat-number">2</span> próximos
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <div class="action-buttons">
+                                <button class="btn btn-outline-primary me-2" data-bs-toggle="tooltip"
+                                    title="Exportar eventos">
+                                    <i class="bi bi-download"></i>
+                                </button>
+                                <button class="btn btn-primary btn-create-event" data-bs-toggle="modal"
+                                    data-bs-target="#createEventModal">
+                                    <i class="bi bi-plus-circle me-2"></i>
+                                    Crear Evento
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Message (hidden by default) -->
+                <div id="successMessage" class="success-message" style="display: none;" role="alert">
+                    <i class="bi bi-check-circle me-2"></i>
+                    <span id="successText">¡Reserva confirmada exitosamente!</span>
+                </div>
+
+                <!-- Estadísticas rápidas -->
+                <div class="row mb-4">
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Total Eventos</h6>
+                                        <h3 class="mb-0">4</h3>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-calendar-event display-6"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Reservas</h6>
+                                        <h3 class="mb-0">12</h3>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-ticket-detailed display-6"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Este Mes</h6>
+                                        <h3 class="mb-0">2</h3>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-calendar-month display-6"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Ingresos</h6>
+                                        <h3 class="mb-0">$320</h3>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-currency-dollar display-6"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h4><i class="bi bi-funnel me-2"></i>Filtrar Eventos</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex gap-2">
+                                <select class="form-select" id="categoryFilter" aria-label="Filtrar por categoría">
+                                    <option value="">Todas las categorías</option>
+                                    <option value="musica">🎵 Música</option>
+                                    <option value="deporte">⚽ Deporte</option>
+                                    <option value="arte">🎨 Arte</option>
+                                    <option value="tecnologia">💻 Tecnología</option>
+                                </select>
+                                <select class="form-select" id="dateFilter" aria-label="Filtrar por fecha">
+                                    <option value="">Todas las fechas</option>
+                                    <option value="proxima">📅 Próximos 7 días</option>
+                                    <option value="mes">📆 Este mes</option>
+                                    <option value="ano">🗓️ Este año</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eventos Grid -->
+                <div class="row" id="eventsContainer">
+                    <!-- Los eventos se generarán dinámicamente -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Confirmación de Reserva -->
+    <div class="modal fade confirmation-modal" id="confirmationModal" tabindex="-1"
+        aria-labelledby="confirmationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="confirmationModalLabel">
+                        <i class="bi bi-ticket-detailed text-primary me-2"></i>
+                        Confirmar Reserva
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <img id="modalEventImage" src="" alt="" class="img-fluid rounded mb-3"
+                            style="max-height: 200px;">
+                    </div>
+                    <h6 id="modalEventTitle" class="fw-bold mb-2"></h6>
+                    <p class="text-muted mb-2">
+                        <i class="bi bi-calendar-event me-1"></i>
+                        <span id="modalEventDate"></span> | <span id="modalEventTime"></span>
+                    </p>
+                    <p class="text-muted mb-3">
+                        <i class="bi bi-geo-alt me-1"></i>
+                        <span id="modalEventLocation"></span>
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                        <span class="fw-bold">Total a pagar:</span>
+                        <span class="price-badge" id="modalEventPrice"></span>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-primary" id="confirmReservation">
+                        <i class="bi bi-check-circle me-1"></i>
+                        Confirmar Reserva
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>EventBook</h5>
+                    <p>La plataforma líder en reservas de eventos.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none">Inicio</a></li>
+                        <li><a href="login.html" class="text-decoration-none">Iniciar Sesión</a></li>
+                        <li><a href="dashboard.html" class="text-decoration-none">Eventos</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Accesibilidad</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none">Declaración de Accesibilidad</a></li>
+                        <li><a href="#" class="text-decoration-none">Ayuda de Accesibilidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; <span id="currentYear">2025</span> EventBook. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/dashboard.js" defer></script>
+</body>
+
+</html>

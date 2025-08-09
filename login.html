@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - EventBook</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Inicia sesión en EventBook para acceder a tu cuenta y gestionar tus reservas de eventos.">
+    <meta name="keywords" content="login, iniciar sesión, eventbook, acceso, cuenta">
+    <meta name="author" content="EventBook">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Iniciar Sesión - EventBook">
+    <meta property="og:description" content="Accede a tu cuenta de EventBook para gestionar tus eventos y reservas.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://eventbook.com/login">
+    <meta property="og:image" content="https://eventbook.com/images/og-image.jpg">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Iniciar Sesión - EventBook">
+    <meta name="twitter:description" content="Accede a tu cuenta de EventBook.">
+    <meta name="twitter:image" content="https://eventbook.com/images/twitter-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎫</text></svg>">
+
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./styles/styles.css">
+</head>
+
+<body>
+    <!-- Enlace de salto para accesibilidad -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Navegación principal -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-calendar-event"></i>
+                <span class="ms-2">EventBook</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="login.html">Iniciar Sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Eventos</a>
+                    </li>
+                </ul>
+
+                <button class="mode-toggle" id="modeToggle" aria-label="Alternar modo claro/oscuro">
+                    <i class="bi bi-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main id="main-content">
+        <!-- Breadcrumb -->
+        <div class="container mt-3">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb custom-breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Iniciar Sesión</li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Vista de Login -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card shadow">
+                            <div class="card-body p-5">
+                                <div class="text-center mb-4">
+                                    <i class="bi bi-person-circle display-4 text-primary mb-3"></i>
+                                    <h1 class="h2">Iniciar Sesión</h1>
+                                    <p class="text-muted">Accede a tu cuenta para gestionar tus eventos</p>
+                                </div>
+
+                                <!-- Success Message (hidden by default) -->
+                                <div id="successMessage" class="success-message" style="display: none;" role="alert">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    <span id="successText">¡Inicio de sesión exitoso!</span>
+                                </div>
+
+                                <form id="loginForm" novalidate>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Correo Electrónico</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-envelope"></i>
+                                            </span>
+                                            <input type="email" class="form-control" id="email" required
+                                                aria-describedby="email-error" autocomplete="email"
+                                                placeholder="tu@email.com">
+                                        </div>
+                                        <div id="email-error" class="error-message" role="alert" aria-live="polite">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">Contraseña</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-lock"></i>
+                                            </span>
+                                            <input type="password" class="form-control" id="password" required
+                                                aria-describedby="password-error" autocomplete="current-password"
+                                                placeholder="••••••••">
+                                            <button class="btn btn-outline-secondary" type="button" id="togglePassword"
+                                                aria-label="Mostrar/ocultar contraseña">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div id="password-error" class="error-message" role="alert" aria-live="polite">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="remember">
+                                        <label class="form-check-label" for="remember">Recordarme en este
+                                            dispositivo</label>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                                        Iniciar Sesión
+                                    </button>
+
+                                    <div class="text-center">
+                                        <a href="#" class="btn btn-link text-decoration-none">
+                                            <i class="bi bi-question-circle me-1"></i>
+                                            ¿Olvidaste tu contraseña?
+                                        </a>
+                                    </div>
+
+                                    <hr class="my-4">
+
+                                    <div class="text-center">
+                                        <p class="text-muted mb-3">¿No tienes una cuenta?</p>
+                                        <a href="#" class="btn btn-outline-primary">
+                                            <i class="bi bi-person-plus me-2"></i>
+                                            Crear cuenta nueva
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>EventBook</h5>
+                    <p>La plataforma líder en reservas de eventos.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none">Inicio</a></li>
+                        <li><a href="login.html" class="text-decoration-none">Iniciar Sesión</a></li>
+                        <li><a href="dashboard.html" class="text-decoration-none">Eventos</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Accesibilidad</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none">Declaración de Accesibilidad</a></li>
+                        <li><a href="#" class="text-decoration-none">Ayuda de Accesibilidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; <span id="currentYear">2025</span> EventBook. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/login.js" defer></script>
+</body>
+
+</html>
